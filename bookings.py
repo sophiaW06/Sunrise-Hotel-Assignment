@@ -37,4 +37,5 @@ if __name__ == "__main__":
     bill = booking1.calculate_bill(65.00)
 
     print(f"Total bill: £{bill:.2f}")
+    booking1.cancel_booking("Guest changed their plans")
     booking1.display_details()
