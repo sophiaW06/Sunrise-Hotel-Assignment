@@ -9,6 +9,7 @@ class Hotel: #defining new Hotel class
     def __init__ (self, name): #assigning values to attributes of Hotel class
         self.name = name #to store hotel name
         self.rooms = [] #empty list... will store all room objects
+        self.bookings = [] #empty list... will store all booking objects
     def add_room(self, room):
         self.rooms.append(room) #append room (object) to room list 
     def show_available_rooms(self): #method displaying avaiable rooms
