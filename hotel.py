@@ -16,10 +16,13 @@ class Hotel: #defining new Hotel class
         for room in self.rooms:
             if room.is_available: #room = available, print(room nmbr, price per night, type...)
                 room.display_details() #calling display_details method from room.py files to show room details
-    def show_all_rooms(self):
-        print(f"All rooms in {self.name}:")
-        for room in self.rooms:
-            room.display_details()
+    def show_all_rooms(self): #method displaying every room
+        print(f"All rooms in {self.name}:") #self.name to display Sunshine Hotel's name
+        for room in self.rooms: #looping through room objects contained in rooms list
+            room.display_details() #calling display_details method from room.py to show details of avaiable/unavailable rooms
+
+
+# TEST SECTION!!!
 if __name__ == "__main__":
     hotel = Hotel("Sunrise Hotel")
 
