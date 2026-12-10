@@ -16,6 +16,9 @@ class Room: #defining new class
         self.room_type = room_type 
         self.room_price_per_night = room_price_per_night
         self.is_available = True  #room available by default
+    def display_details(self): #method display ROOM details... for usage in hotel.py file
+        availability_status = "Available" if self.is_available else "Unavailable" #ternary operator to check room availability
+        print(f"Room {self.room_number}: Type: {self.room_type}, Price per night: £{self.room_price_per_night:.2f}, Status: {availability_status}") #f-string inserts room nmbr, type, PPN, availability stat into string #.2f, fixed point notation... formatting instruction to set decimal places to 2 for PPN (i.e. £45.00)
     def book_room(self): 
         if self.is_available: 
             self.is_available = False #if room = available, set to False (booked)
@@ -28,12 +31,3 @@ class Room: #defining new class
             print(f"Room {self.room_number} has been released, and is now available to book.")
         else:
             print(f"Room {self.room_number} is already available for booking.") #if room is available, print msg
-
-
-if __name__ == "__main__":
-    room1 = Room(101, "Single", 45.00)
-
-    room1.book_room()
-    room1.book_room()
-    room1.release_room()
-    room1.release_room()
