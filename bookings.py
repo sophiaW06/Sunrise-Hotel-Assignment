@@ -31,11 +31,11 @@ class Booking:
          print(f"Status: {self.status}")
 
 #TESTING!!!
-if __name__ == "__main__":
-    booking1 = Booking(1, "John Doe", "12345678910", 102, "2026-12-15", 4)
+# if __name__ == "__main__":
+#     booking1 = Booking(1, "John Doe", "12345678910", 102, "2026-12-15", 4)
 
-    bill = booking1.calculate_bill(65.00)
+#     bill = booking1.calculate_bill(65.00)
 
-    print(f"Total bill: £{bill:.2f}")
-    booking1.cancel_booking("Guest changed their plans")
-    booking1.display_details()
+#     print(f"Total bill: £{bill:.2f}")
+#     booking1.cancel_booking("Guest changed their plans")
+#     booking1.display_details()

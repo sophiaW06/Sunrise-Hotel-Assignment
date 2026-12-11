@@ -81,46 +81,46 @@ class Hotel: #defining new Hotel class
 # TEST SECTION!!!
 
 
-if __name__ == "__main__":
-    hotel = Hotel("Sunrise Hotel")
+# if __name__ == "__main__":
+#     hotel = Hotel("Sunrise Hotel")
 
-    room1 = Room(101, "Single", 45.00)
-    room2 = Room(102, "Double", 65.00)
-    room3 = Room(103, "Suite", 100.00)
+#     room1 = Room(101, "Single", 45.00)
+#     room2 = Room(102, "Double", 65.00)
+#     room3 = Room(103, "Suite", 100.00)
 
-    hotel.add_room(room1)
-    hotel.add_room(room2)
-    hotel.add_room(room3)
+#     hotel.add_room(room1)
+#     hotel.add_room(room2)
+#     hotel.add_room(room3)
 
-    booking1 = Booking(1, "John Doe", 102, "2026-12-15", "2026-12-19", 4)
+#     booking1 = Booking(1, "John Doe", 102, "2026-12-15", "2026-12-19", 4)
 
-    #testing multiple bookings for the same room...
-    booking2 = Booking(2, "Jane Doe", 102, "2026-12-17", "2026-12-20", 3)
+#     #testing multiple bookings for the same room...
+#     booking2 = Booking(2, "Jane Doe", 102, "2026-12-17", "2026-12-20", 3)
 
-    booking3 = Booking(3, "Apple Smith", 102, "2026-12-20", "2026-12-25", 5)
-    hotel.book_room_for_guests(booking1)
-    hotel.book_room_for_guests(booking2)  # this SHOULD fail due to overlapping dates for room 102
-    hotel.book_room_for_guests(booking3)  # this SHOULD succeed as it does not overlap with booking1
-    print("\n--- ALL ROOMS ---")
-    hotel.show_all_rooms()
+#     booking3 = Booking(3, "Apple Smith", 102, "2026-12-20", "2026-12-25", 5)
+#     hotel.book_room_for_guests(booking1)
+#     hotel.book_room_for_guests(booking2)  # this SHOULD fail due to overlapping dates for room 102, and this is also taking place BEFORE the cancellation.
+#     hotel.book_room_for_guests(booking3)  # this SHOULD succeed as it does not overlap with booking1
+#     print("\n--- ALL ROOMS ---")
+#     hotel.show_all_rooms()
 
-    print("\n--- DATE AVAILABILITY TESTS ---")
+#     print("\n--- DATE AVAILABILITY TESTS ---")
 
-    print("Test 1: Different dates")
-    print(hotel.check_room_availability(102, "2026-12-19", "2026-12-23"))
+#     print("Test 1: Different dates")
+#     print(hotel.check_room_availability(102, "2026-12-19", "2026-12-23"))
 
-    print("\nTest 2: Overlapping dates")
-    print(hotel.check_room_availability(102, "2026-12-17", "2026-12-20"))
+#     print("\nTest 2: Overlapping dates")
+#     print(hotel.check_room_availability(102, "2026-12-17", "2026-12-20"))
 
-    print("\nTest 3: Different room")
-    print(hotel.check_room_availability(101, "2026-12-15", "2026-12-19"))
+#     print("\nTest 3: Different room")
+#     print(hotel.check_room_availability(101, "2026-12-15", "2026-12-19"))
 
-    print("\n--- CANCELLING BOOKING ---")
-hotel.cancel_hotel_booking(1, "Guest changed their plans")
+#     print("\n--- CANCELLING BOOKING ---")
+#     hotel.cancel_hotel_booking(1, "Guest changed their plans")
 
-print("\n--- UPDATED BOOKINGS ---")
-hotel.show_all_bookings()
+#     print("\n--- UPDATED BOOKINGS ---")
+#     hotel.show_all_bookings()
 
-print("\n--- UPDATED ROOMS ---")
-hotel.show_all_rooms()
+#     print("\n--- UPDATED ROOMS ---")
+#     hotel.show_all_rooms()
 

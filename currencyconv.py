@@ -24,25 +24,16 @@ def convert_currency(amount, to_currency):
     except requests.exceptions.RequestException:
         print("Error: Unable to connect to ER API. Please try again later.")
         return None
-
     except KeyError:
         print("Error: Invalid currency.")
         return None
 
 
-#testing the currency converter
-if __name__ == "__main__":
-
-    test_amount = 260.00
-
-    print("SUNRISE HOTEL CURRENCY TEST")
-    print("---------------------------")
-
-    euros = convert_currency(test_amount, "EUR")
-    if euros is not None:
-        print(f"£{test_amount:.2f} = €{euros:.2f}")
-
-    dollars = convert_currency(test_amount, "USD")
-    if dollars is not None:
-        print(f"£{test_amount:.2f} = ${dollars:.2f}")
-
+#testing currency converter
+# if __name__ == "__main__":
+#     test_amount = 260.00
+#     print("CURRENCY TEST")
+#     print("---------------------------")
+#     euros = convert_currency(test_amount, "EUR")
+#     if euros is not None:
+#         print(f"£{test_amount:.2f} = €{euros:.2f}")
