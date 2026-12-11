@@ -2,7 +2,7 @@
 introducing my hotel class system now...
 this will encapsulate all rooms, rather than focusing on a singular room
 """
-
+from datetime import datetime #for checking booking availability for specific dates... implementing date measurements 
 from room import Room #to import the room class from my room.py file
 from bookings import Booking #to import the booking class from my bookings.py file
 #allows me to work with objects of the Room class in this file
@@ -29,25 +29,51 @@ class Hotel: #defining new Hotel class
             print("--------------------------------") #to separate booking visually 
     def make_booking(self, booking): #method for making a booking
         self.bookings.append(booking) #appends booking obj to list #accepts booking obj as argument
-    def book_room_for_guests(self, booking): #method for booking guest rooms
-            for room in self.rooms: #loop through room objs in room list
-                if room.room_number == booking.room_number: #if room num. in room obj = room num. in booking obj, book room
-                    if room.is_available: #if room = available, book room
-                        room.book_room() #book_room method called from room.py
-                        self.make_booking(booking) #make_booking method called... adds booking obj to bookings list
-                        return True #if booking is successful
-                    else:
-                        print(f"Room {booking.room_number} is unavailable for booking.") #if room num. in room obj != room num. in booking obj, print msg
-                        return False #booking unsuccessful 
-            print(f"Room {booking.room_number} does not exist.")
+    def check_room_availability(self, room_number, check_in_date, check_out_date):
+        #convert date strings into date objects
+        new_check_in = datetime.strptime(check_in_date, "%Y-%m-%d")
+        new_check_out = datetime.strptime(check_out_date, "%Y-%m-%d")
+        #ensure check-out is after check-in
+        if new_check_in >= new_check_out:
+            print("Check-out date must be AFTER check-in date. Please try again.")
             return False
+        #check whether the room exists
+        room_exists = False
+        for room in self.rooms:
+            if room.room_number == room_number:
+                room_exists = True
+                break
+        if not room_exists:
+            print(f"Room {room_number} does not exist.")
+            return False
+        #check for overlapping dates
+        for booking in self.bookings:
+            if booking.room_number == room_number and booking.status == "Confirmed Booking":
+                existing_check_in = datetime.strptime(booking.check_in_date, "%Y-%m-%d")
+                existing_check_out = datetime.strptime(booking.check_out_date, "%Y-%m-%d")
+                if new_check_in < existing_check_out and new_check_out > existing_check_in:
+                    print(f"Sorry, Room {room_number} has already been booked for the selected dates.")
+                    return False
+        return True
+    def book_room_for_guests(self, booking): #method for booking guest rooms
+        #check whether the requested dates are available
+        if not self.check_room_availability(
+            booking.room_number,
+            booking.check_in_date,
+            booking.check_out_date
+        ):
+            return False
+        #add the booking to the hotel's booking list
+        self.make_booking(booking)
+        #display booking confirmation
+        print(f"Room {booking.room_number} has been booked successfully!")
+        return True
     def cancel_hotel_booking(self, booking_id, reason): #method for cancelling bookings
         for booking in self.bookings: #loops through bookings list
             if booking.booking_id == booking_id:
                 booking.cancel_booking(reason) #calls cancel_booking method from bookings.py
                 for room in self.rooms: #debated doing self.bookings.remove(booking) here but decided to keep the booking in the list for record keeping...
                     if room.room_number == booking.room_number: #if room num. in room obj = room num. in booking obj, release room
-                        room.release_room() #calls release_room method from room.py
                         return True #if cancellation successful
         print(f"Booking {booking_id} was not found.") #if booking ID in booking obj != booking ID in bookings list, print msg
         return False #cancellation unsuccessful
@@ -73,6 +99,17 @@ if __name__ == "__main__":
     print("\n--- ALL ROOMS ---")
     hotel.show_all_rooms()
 
+    print("\n--- DATE AVAILABILITY TESTS ---")
+
+    print("Test 1: Different dates")
+    print(hotel.check_room_availability(102, "2026-12-19", "2026-12-23"))
+
+    print("\nTest 2: Overlapping dates")
+    print(hotel.check_room_availability(102, "2026-12-17", "2026-12-20"))
+
+    print("\nTest 3: Different room")
+    print(hotel.check_room_availability(101, "2026-12-15", "2026-12-19"))
+
     print("\n--- CANCELLING BOOKING ---")
 hotel.cancel_hotel_booking(1, "Guest changed their plans")
 
@@ -81,3 +118,4 @@ hotel.show_all_bookings()
 
 print("\n--- UPDATED ROOMS ---")
 hotel.show_all_rooms()
+
