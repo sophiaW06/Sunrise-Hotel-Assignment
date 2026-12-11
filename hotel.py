@@ -94,8 +94,13 @@ if __name__ == "__main__":
 
     booking1 = Booking(1, "John Doe", 102, "2026-12-15", "2026-12-19", 4)
 
-    hotel.book_room_for_guests(booking1)
+    #testing multiple bookings for the same room...
+    booking2 = Booking(2, "Jane Doe", 102, "2026-12-17", "2026-12-20", 3)
 
+    booking3 = Booking(3, "Apple Smith", 102, "2026-12-20", "2026-12-25", 5)
+    hotel.book_room_for_guests(booking1)
+    hotel.book_room_for_guests(booking2)  # this SHOULD fail due to overlapping dates for room 102
+    hotel.book_room_for_guests(booking3)  # this SHOULD succeed as it does not overlap with booking1
     print("\n--- ALL ROOMS ---")
     hotel.show_all_rooms()
 
